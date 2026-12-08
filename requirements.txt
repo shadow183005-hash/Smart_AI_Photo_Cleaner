@@ -1,0 +1,7 @@
+# already used by the original app
+flask>=3.0
+opencv-python>=4.8
+numpy>=1.24
+# new for Smart Gallery Sync
+cryptography>=42      # creates the HTTPS certificate for phone <-> PC encryption
+requests>=2.31        # only for tools/phone_simulator.py and the tests

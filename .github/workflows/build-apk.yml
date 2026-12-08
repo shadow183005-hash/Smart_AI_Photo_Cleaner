@@ -1,0 +1,36 @@
+# Builds the Photo Cleaner Sync APK on GitHub's servers (no Android Studio needed).
+# Runs on every push, or manually: GitHub -> Actions -> "Build Android APK" -> Run workflow.
+# Download the APK from the finished run's "Artifacts" section.
+name: Build Android APK
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android-companion
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build APK
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --stacktrace
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PhotoCleanerSync-apk
+          path: android-companion/app/build/outputs/apk/debug/app-debug.apk

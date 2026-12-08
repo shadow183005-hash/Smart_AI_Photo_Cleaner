@@ -1,0 +1,8 @@
+venv/
+__pycache__/
+data/
+tools/phone_simulator.json
+android-companion/.gradle/
+android-companion/build/
+android-companion/app/build/
+android-companion/local.properties

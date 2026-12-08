@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart AI Photo Cleaner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>✿ PhotoClean</h2>
+
+    <p class="menu-title">MENU</p>
+    <a class="active" href="#">⌂ Dashboard</a>
+    <a href="#upload">▧ Upload Photos</a>
+    <a href="#analysis">✧ AI Analysis</a>
+    <a href="#storage">◉ Storage</a>
+    <a href="/gallery-sync">⟳ Smart Gallery Sync</a>
+
+    <div class="sidebar-bottom">
+        <h3>✨ Smart Cleaning</h3>
+        <p>Keep your memories beautiful and organized.</p>
+    </div>
+</div>
+
+<main class="main-content">
+
+    <header>
+        <div>
+            <p class="welcome">WELCOME TO YOUR PHOTO SPACE</p>
+            <h1>Smart AI Photo Cleaner 🌸</h1>
+            <p class="subtitle">A little space for your beautiful memories.</p>
+        </div>
+        <div class="profile">👩🏻‍💻</div>
+    </header>
+
+    <section class="hero">
+        <div>
+            <p class="hero-small">YOUR SMART PHOTO ASSISTANT</p>
+            <h2>Make room for<br>more memories! 💜</h2>
+            <p>Organize your photos with intelligent image analysis.</p>
+            <a href="#upload" class="hero-button">Start Cleaning →</a>
+        </div>
+        <div class="hero-art">📸✨</div>
+    </section>
+
+    <section class="stats">
+        <div class="stat-card">
+            <div class="stat-icon pink">▧</div>
+            <p>Total Photos</p>
+            <h2 id="totalPhotos">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon purple">✧</div>
+            <p>Duplicates Found</p>
+            <h2 id="duplicates">0</h2>
+        </div>
+        <div class="stat-card">
+    <div class="stat-icon purple">🖼️</div>
+    <p>Similar Photos</p>
+    <h2 id="similar">0</h2>
+</div>
+
+        <div class="stat-card">
+            <div class="stat-icon peach">◉</div>
+            <p>Blurry Photos</p>
+            <h2 id="blurry">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon blue">♡</div>
+            <p>Storage Used</p>
+            <h2 id="storage">0 MB</h2>
+        </div>
+    </section>
+
+    <section class="content-grid">
+
+        <div class="panel upload-panel" id="upload">
+            <h2>Upload Your Photos 📷</h2>
+            <p>Select photos you want our AI to analyze.</p>
+
+            <div class="upload-box">
+                <div class="upload-icon">☁️</div>
+                <h3>Drop your photos here</h3>
+                <p>or choose images from your computer</p>
+
+                <input type="file" id="photoInput" accept="image/*" multiple hidden>
+
+                <button class="primary-button"
+                    onclick="document.getElementById('photoInput').click()">
+                    Choose Photos
+                </button>
+            </div>
+
+            <div id="preview" class="preview"></div>
+        </div>
+
+        <div class="panel analysis-panel" id="analysis">
+            <h2>AI Photo Analysis ✨</h2>
+            <p>Your photo cleaning categories.</p>
+
+            <div class="analysis-item">
+                <span>📸 Duplicate Photos</span>
+                <span class="tag pink-tag">Ready</span>
+            </div>
+
+            <div class="analysis-item">
+                <span>🖼️ Similar Photos</span>
+                <span class="tag purple-tag">Ready</span>
+            </div>
+
+            <div class="analysis-item">
+                <span>🌫️ Blurry Photos</span>
+                <span class="tag peach-tag">Ready</span>
+            </div>
+
+            <div class="analysis-item">
+                <span>💾 Large Images</span>
+                <span class="tag blue-tag">Ready</span>
+            </div>
+
+            <button class="primary-button full-button" id="analyzeBtn">
+                ✨ Analyze Photos
+            </button>
+            <p id="analysisMessage" class="message"></p>
+        </div>
+
+    </section>
+
+    <section class="panel storage-panel" id="storage">
+        <h2>Storage Overview 💾</h2>
+
+<section class="panel" id="similarGallery">
+    <h2>💜 Similar Photos Gallery</h2>
+    <p>Here are the similar-looking photos found by our AI.</p>
+
+    <div id="similarPhotoResults" class="similar-gallery">
+        <p>Upload and analyze photos to see matching pairs.</p>
+    </div>
+</section>
+
+        <p>Your selected photo collection.</p>
+        <div class="storage-bar">
+            <div class="storage-fill"></div>
+        </div>
+        <p id="storageText">Upload photos to view their storage usage.</p>
+    </section>
+
+    <footer>
+        Made with 💗 for your beautiful memories.
+        <br>Smart AI Photo Cleaner © 2026
+    </footer>
+
+</main>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

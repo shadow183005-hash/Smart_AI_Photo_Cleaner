@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Gallery Sync · Smart AI Photo Cleaner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='sync.css') }}">
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>✿ PhotoClean</h2>
+
+    <p class="menu-title">MENU</p>
+    <a href="/">⌂ Dashboard</a>
+    <a href="/#upload">▧ Upload Photos</a>
+    <a href="/#analysis">✧ AI Analysis</a>
+    <a href="/#storage">◉ Storage</a>
+    <a class="active" href="/gallery-sync">⟳ Smart Gallery Sync</a>
+
+    <div class="sidebar-bottom">
+        <h3>📱 Phone gallery</h3>
+        <p>Connect once, and new photos arrive and get scanned on your schedule.</p>
+    </div>
+</div>
+
+<main class="main-content">
+
+    <header>
+        <div>
+            <p class="welcome">SMART GALLERY SYNC</p>
+            <h1>Your phone gallery, cleaned automatically 📱</h1>
+            <p class="subtitle">Photos sync over Wi-Fi and are scanned for duplicates, similar shots and blur.</p>
+        </div>
+        <div class="profile">🔄</div>
+    </header>
+
+    <!-- connection banner -->
+    <section class="hero sync-hero">
+        <div>
+            <p class="hero-small">CONNECTION STATUS</p>
+            <h2 id="connTitle">Checking…</h2>
+            <p id="connDetail" class="conn-detail"></p>
+            <div class="hero-actions">
+                <button class="primary-button" id="syncNowBtn">⟳ Sync Now</button>
+                <button class="secondary-button" id="scanNowBtn">✧ Scan Now</button>
+            </div>
+        </div>
+        <div class="status-orb" id="statusOrb">📵</div>
+    </section>
+
+    <!-- progress -->
+    <section class="panel progress-panel">
+        <div class="progress-head">
+            <span id="progressLabel">Idle</span>
+            <span id="progressCount"></span>
+        </div>
+        <div class="storage-bar"><div class="storage-fill" id="progressFill"></div></div>
+    </section>
+
+    <!-- statistics -->
+    <section class="stats sync-stats">
+        <div class="stat-card"><div class="stat-icon pink">▧</div><p>Total Synchronized</p><h2 id="stSynced">0</h2></div>
+        <div class="stat-card"><div class="stat-icon blue">✦</div><p>Newly Detected</p><h2 id="stNew">0</h2></div>
+        <div class="stat-card"><div class="stat-icon peach">⏳</div><p>Pending Scans</p><h2 id="stPending">0</h2></div>
+        <div class="stat-card"><div class="stat-icon purple">✧</div><p>Exact Duplicates</p><h2 id="stExact">0</h2></div>
+        <div class="stat-card"><div class="stat-icon purple">🖼️</div><p>Similar Pairs</p><h2 id="stSimilar">0</h2></div>
+        <div class="stat-card"><div class="stat-icon peach">◉</div><p>Blurry / Low Quality</p><h2 id="stQuality">0</h2></div>
+    </section>
+
+    <section class="content-grid">
+
+        <!-- connect device -->
+        <div class="panel" id="connectPanel">
+            <h2>Connect Android Device 📲</h2>
+            <p>Pair your phone once with the companion app. Both devices must be on the same Wi-Fi.</p>
+
+            <button class="primary-button full-button" id="pairBtn">＋ Connect Android Device</button>
+
+            <div class="pairing-box" id="pairingBox" hidden>
+                <p class="pair-label">Pairing code (valid 10 minutes)</p>
+                <div class="pair-code" id="pairCode">------</div>
+                <ol class="pair-steps">
+                    <li>Open <b>Photo Cleaner Sync</b> on your phone.</li>
+                    <li>Enter the PC address <b id="pairAddress"></b>, then tap <b>Connect</b>.</li>
+                    <li>Check that the phone shows this fingerprint, then enter the code:</li>
+                </ol>
+                <code class="fingerprint" id="pairFingerprint"></code>
+            </div>
+
+            <h3 class="sub-title">Paired phones</h3>
+            <div id="deviceList" class="device-list"><p class="muted-text">No phone paired yet.</p></div>
+        </div>
+
+        <!-- sync controls -->
+        <div class="panel" id="controlsPanel">
+            <h2>Synchronization ⚙️</h2>
+            <p>Fetch photos and choose when it happens automatically.</p>
+
+            <div class="button-stack">
+                <button class="primary-button" id="syncAllBtn">▤ Sync All Photos</button>
+                <button class="secondary-button" id="syncNewBtn">✦ Sync Newly Added Photos</button>
+                <button class="secondary-button" id="selectBtn">☑ Select Individual Photos</button>
+            </div>
+
+            <div class="analysis-item">
+                <span>Automatic Sync</span>
+                <label class="switch"><input type="checkbox" id="autoSync"><span class="slider"></span></label>
+            </div>
+            <div class="analysis-item">
+                <span>Scan frequency</span>
+                <select id="frequency" class="field">
+                    {% for key, label in frequencies.items() %}<option value="{{ key }}">{{ label }}</option>{% endfor %}
+                </select>
+            </div>
+            <div class="analysis-item">
+                <span>Automatic sync fetches</span>
+                <select id="autoScope" class="field">
+                    <option value="new">Newly added photos</option>
+                    <option value="all">All permitted photos</option>
+                </select>
+            </div>
+            <div class="analysis-item">
+                <span>Scan right after each sync</span>
+                <label class="switch"><input type="checkbox" id="autoScan"><span class="slider"></span></label>
+            </div>
+            <div class="analysis-item">
+                <span>Sync on Wi-Fi only</span>
+                <label class="switch"><input type="checkbox" id="wifiOnly"><span class="slider"></span></label>
+            </div>
+
+            <div class="schedule-info">
+                <div><span>Last successful sync</span><b id="lastSync">Never</b></div>
+                <div><span>Next scheduled sync</span><b id="nextSync">Not scheduled</b></div>
+            </div>
+            <p id="controlMessage" class="message"></p>
+        </div>
+    </section>
+
+    <!-- results -->
+    <section class="panel results-panel">
+        <div class="panel-head">
+            <div>
+                <h2>Scan Results ✨</h2>
+                <p class="muted-text">From your synced phone photos. Removing a photo only deletes the PC copy — your phone is never touched.</p>
+            </div>
+            <button class="secondary-button small" id="removeSelectedBtn" disabled>🗑 Remove selected PC copies</button>
+        </div>
+        <div class="tabs" data-group="results">
+            <button class="tab active" data-tab="exact">Exact duplicates <span id="tabExact"></span></button>
+            <button class="tab" data-tab="similar">Similar photos <span id="tabSimilar"></span></button>
+            <button class="tab" data-tab="quality">Blur &amp; quality <span id="tabQuality"></span></button>
+        </div>
+        <div class="tab-body" id="results-exact"></div>
+        <div class="tab-body" id="results-similar" hidden></div>
+        <div class="tab-body" id="results-quality" hidden></div>
+    </section>
+
+    <!-- scan settings -->
+    <section class="panel settings-panel">
+        <h2>Scan Settings 🎚️</h2>
+        <p>Used by both the upload page and the gallery scans.</p>
+        <div class="settings-grid">
+            <label>Similar if pHash distance ≤ <input class="field" type="number" id="similarity_threshold" min="0" max="64"></label>
+            <label>Blurry if Laplacian variance &lt; <input class="field" type="number" id="blur_threshold" min="1"></label>
+            <label>Large if file &gt; (MB) <input class="field" type="number" step="0.1" id="large_file_mb" min="0.1"></label>
+            <label>Too dark if brightness &lt; <input class="field" type="number" id="dark_threshold" min="0" max="255"></label>
+            <label>Too bright if brightness &gt; <input class="field" type="number" id="bright_threshold" min="0" max="255"></label>
+            <label>Low contrast if std-dev &lt; <input class="field" type="number" id="low_contrast_threshold" min="0" max="128"></label>
+            <label>Low resolution if megapixels &lt; <input class="field" type="number" step="0.1" id="min_megapixels" min="0.01"></label>
+        </div>
+        <div class="hero-actions">
+            <button class="primary-button" id="saveSettingsBtn">Save settings</button>
+            <button class="secondary-button" id="rescanBtn">Re-check library with these settings</button>
+        </div>
+        <p id="settingsMessage" class="message"></p>
+    </section>
+
+    <!-- history -->
+    <section class="panel history-panel">
+        <h2>History &amp; Messages 🕒</h2>
+        <div class="tabs" data-group="history">
+            <button class="tab active" data-tab="syncs">Sync history</button>
+            <button class="tab" data-tab="scans">Scan history</button>
+            <button class="tab" data-tab="events">Messages &amp; errors <span id="tabErrors"></span></button>
+        </div>
+        <div class="tab-body" id="history-syncs"></div>
+        <div class="tab-body" id="history-scans" hidden></div>
+        <div class="tab-body" id="history-events" hidden></div>
+    </section>
+
+    <footer>
+        Made with 💗 for your beautiful memories.
+        <br>Smart AI Photo Cleaner © 2026
+    </footer>
+</main>
+
+<!-- select individual photos -->
+<div class="modal-backdrop" id="selectModal" hidden>
+    <div class="modal">
+        <div class="panel-head">
+            <div>
+                <h2>Select Individual Photos ☑</h2>
+                <p class="muted-text">Photos on your phone that are not on the PC yet. Previews arrive with each sync.</p>
+            </div>
+            <button class="close-button" id="closeModal">✕</button>
+        </div>
+        <div class="modal-tools">
+            <label><input type="checkbox" id="selectAll"> Select all</label>
+            <span id="selectCount">0 selected</span>
+        </div>
+        <div class="photo-grid" id="availableGrid"></div>
+        <div class="modal-actions">
+            <button class="secondary-button" id="cancelSelect">Cancel</button>
+            <button class="primary-button" id="fetchSelected" disabled>Fetch selected photos</button>
+        </div>
+    </div>
+</div>
+
+<!-- confirm removal -->
+<div class="modal-backdrop" id="confirmModal" hidden>
+    <div class="modal small-modal">
+        <h2>Remove PC copies? 🗑</h2>
+        <p id="confirmText" class="confirm-text"></p>
+        <p class="muted-text">The photos stay on your phone. They will not be downloaded again.</p>
+        <div class="modal-actions">
+            <button class="secondary-button" id="confirmNo">Keep them</button>
+            <button class="danger-button" id="confirmYes">Yes, remove from PC</button>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='sync.js') }}"></script>
+</body>
+</html>

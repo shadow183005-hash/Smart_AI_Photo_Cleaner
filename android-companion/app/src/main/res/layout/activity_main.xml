@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="✿ Photo Cleaner Sync"
+            android:textColor="@color/primary"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="20dp"
+            android:text="Sends your gallery photos to Smart AI Photo Cleaner on your PC. Nothing on your phone is ever deleted."
+            android:textColor="@color/muted" />
+
+        <!-- not paired yet -->
+        <LinearLayout
+            android:id="@+id/pairGroup"
+            style="@style/Card"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/CardTitle"
+                android:text="Connect to your PC" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:text="On the PC open Smart Gallery Sync and click “Connect Android Device”. Enter the address and code it shows."
+                android:textColor="@color/muted" />
+
+            <EditText
+                android:id="@+id/editHost"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="PC address, e.g. 192.168.1.20"
+                android:inputType="textUri" />
+
+            <EditText
+                android:id="@+id/editPort"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Port (5443)"
+                android:inputType="number" />
+
+            <EditText
+                android:id="@+id/editCode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="6-digit pairing code"
+                android:inputType="number"
+                android:maxLength="6" />
+
+            <Button
+                android:id="@+id/btnConnect"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Connect" />
+        </LinearLayout>
+
+        <!-- paired -->
+        <LinearLayout
+            android:id="@+id/pairedGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <LinearLayout
+                style="@style/Card"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/txtConnection"
+                    style="@style/CardTitle"
+                    android:text="○ Not connected" />
+
+                <TextView
+                    android:id="@+id/txtServer"
+                    style="@style/Line" />
+
+                <TextView
+                    android:id="@+id/txtPermission"
+                    style="@style/Line" />
+
+                <TextView
+                    android:id="@+id/txtSchedule"
+                    style="@style/Line" />
+
+                <TextView
+                    android:id="@+id/txtLastSync"
+                    style="@style/Line" />
+
+                <ProgressBar
+                    android:id="@+id/progress"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:visibility="invisible" />
+
+                <TextView
+                    android:id="@+id/txtMessage"
+                    style="@style/Line"
+                    android:textColor="@color/primary" />
+            </LinearLayout>
+
+            <LinearLayout
+                style="@style/Card"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/CardTitle"
+                    android:text="Sync" />
+
+                <Button
+                    android:id="@+id/btnPermission"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Allow photo access" />
+
+                <Button
+                    android:id="@+id/btnSyncNew"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Sync newly added photos" />
+
+                <Button
+                    android:id="@+id/btnSyncAll"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Sync all permitted photos" />
+
+                <Button
+                    android:id="@+id/btnPick"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Choose individual photos" />
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/switchBackground"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Keep connected in the background (follows the PC's schedule)" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnDisconnect"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:text="Disconnect from this PC" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

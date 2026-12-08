@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- same palette as the PC dashboard -->
+    <color name="primary">#A85A9E</color>
+    <color name="secondary">#9678D9</color>
+    <color name="background">#FCF8FF</color>
+    <color name="card">#FFFFFF</color>
+    <color name="text">#493B59</color>
+    <color name="muted">#93859C</color>
+    <color name="tile">#EFE4F5</color>
+</resources>
